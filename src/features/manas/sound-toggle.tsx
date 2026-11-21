@@ -4,7 +4,6 @@ import { Volume2, VolumeX } from "lucide-react"
 
 import { useManasTheme } from "./theme-provider"
 
-/** Fixed bottom-right sound toggle. */
 export function SoundToggle() {
   const { soundOn, toggleSound, playBlip } = useManasTheme()
 
@@ -17,10 +16,6 @@ export function SoundToggle() {
       }}
       className="manas-btn manas-btn-light !rounded-lg"
       style={{
-        position: "fixed",
-        bottom: 16,
-        right: 16,
-        zIndex: 50,
         width: 44,
         height: 44,
         padding: 0,

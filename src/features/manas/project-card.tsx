@@ -2,81 +2,75 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 
 import type { Project } from "@/features/portfolio/types/projects"
 
 import { useManasTheme } from "./theme-provider"
 
-const CAPTIONS: Record<string, string> = {
-  bellwize: "churn shield",
-  ayurchain: "qr verification",
-  "stability-os": "3d brain heatmap",
-  threepod: "procedural 3d",
-  "grub-boot-loader-theme-windows": "grub2win",
-}
-
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  featured = false,
+  heading: Heading = "h3",
+}: {
+  project: Project
+  featured?: boolean
+  heading?: "h2" | "h3"
+}) {
   const { playBlip } = useManasTheme()
+  const detailUrl = `/projects/${project.id}` as const
 
   return (
-    <article>
-      {/* Preview image */}
-      <div
-        className="relative overflow-hidden rounded-lg"
-        style={{ background: "var(--manas-border)", aspectRatio: "16/10" }}
-      >
-        {project.image ? (
+    <article
+      className={
+        featured ? "manas-project manas-project-featured" : "manas-project"
+      }
+    >
+      {project.image && (
+        <div className="manas-project-preview">
           <Image
             src={project.image}
             alt={`${project.title} preview`}
             fill
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 900px) 440px, (min-width: 640px) 45vw, 90vw"
             className="object-cover"
             style={{ objectPosition: project.imagePosition ?? "center" }}
           />
-        ) : (
-          <span
-            className="absolute top-2 left-3 text-xs"
-            style={{ color: "var(--manas-muted)" }}
-          >
-            {CAPTIONS[project.id] ?? project.title.toLowerCase()}
-          </span>
-        )}
-      </div>
-
-      {/* Title + status */}
-      <div className="mt-3 flex items-start justify-between gap-3">
-        <h3
-          className="min-w-0 text-base font-bold break-words"
-          style={{ color: "var(--manas-text)" }}
-        >
-          {project.title}
-        </h3>
+        </div>
+      )}
+      <div className="min-w-0">
         {project.status && (
-          <span
-            className="shrink-0 text-xs"
-            style={{ color: "var(--manas-muted)" }}
-          >
-            {project.status}
-          </span>
+          <p className="manas-project-status">{project.status}</p>
         )}
+        <Heading className="manas-project-title">
+          <Link href={detailUrl} onMouseEnter={playBlip}>
+            {project.title}
+          </Link>
+        </Heading>
+        <p className="manas-project-summary">{project.summary}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="manas-text-link"
+              aria-label={`Open ${project.title} live site`}
+              onMouseEnter={playBlip}
+            >
+              Open live site <ArrowUpRight size={15} aria-hidden />
+            </a>
+          )}
+          <Link
+            href={detailUrl}
+            className="manas-text-link"
+            aria-label={`${project.title} project details`}
+            onMouseEnter={playBlip}
+          >
+            Project details <ArrowRight size={15} aria-hidden />
+          </Link>
+        </div>
       </div>
-
-      {/* Description */}
-      <p className="mt-1 text-[15px]" style={{ color: "var(--manas-muted)" }}>
-        {project.summary}
-      </p>
-
-      <Link
-        href={`/projects/${project.id}`}
-        className="mt-2 inline-flex items-center gap-1 text-sm underline-offset-2 hover:underline"
-        style={{ color: "var(--manas-text)" }}
-        onMouseEnter={playBlip}
-      >
-        View Details
-        <ArrowUpRight size={14} />
-      </Link>
     </article>
   )
 }

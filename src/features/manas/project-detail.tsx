@@ -54,31 +54,14 @@ export function ProjectDetail({ project }: { project: Project }) {
 
   return (
     <ManasLayout>
-      <DotGrid className="h-[56px] sm:h-[80px]" />
-
-      {/* Header: back + title */}
-      <div className="mt-6 flex items-center gap-2">
-        <Link
-          href="/projects"
-          className="manas-btn manas-btn-light !rounded-md"
-          style={{ padding: 4 }}
-          aria-label="Back to projects"
-          onMouseEnter={playBlip}
-        >
-          <ArrowLeft size={20} />
-        </Link>
-        <h1
-          className="font-mono font-semibold"
-          style={{
-            fontSize: 18,
-            letterSpacing: "-0.02em",
-            color: "var(--manas-text)",
-          }}
-        >
-          {project.title}
-        </h1>
-      </div>
-      <SectionDivider className="mt-4" />
+      <Link
+        href="/projects"
+        className="manas-text-link mt-6"
+        onMouseEnter={playBlip}
+      >
+        <ArrowLeft size={16} aria-hidden /> Back to projects
+      </Link>
+      <h1 className="manas-section-title mt-8">{project.title}</h1>
 
       {project.status && (
         <p className="mt-4 text-xs" style={{ color: "var(--manas-muted)" }}>
@@ -87,40 +70,23 @@ export function ProjectDetail({ project }: { project: Project }) {
       )}
 
       {/* Hero frame */}
-      <div
-        className="mt-2 overflow-hidden rounded-md"
-        style={{ background: "var(--manas-border)", padding: 4 }}
-      >
-        <div
-          className="relative overflow-hidden rounded-md"
-          style={{
-            border: "2px solid #fff",
-            background: "var(--manas-bg)",
-            aspectRatio: "16/9",
-          }}
-        >
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={`${project.title} preview`}
-              fill
-              sizes="(min-width: 768px) 640px, 100vw"
-              className="object-cover"
-              style={{ objectPosition: project.imagePosition ?? "center" }}
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center">
-              <span className="text-sm" style={{ color: "var(--manas-muted)" }}>
-                {project.title}
-              </span>
-            </div>
-          )}
+      {project.image && (
+        <div className="manas-project-preview mt-4">
+          <Image
+            src={project.image}
+            alt={`${project.title} preview`}
+            fill
+            loading="eager"
+            sizes="(min-width: 960px) 848px, 90vw"
+            className="object-cover"
+            style={{ objectPosition: project.imagePosition ?? "center" }}
+          />
         </div>
-      </div>
+      )}
 
       {/* Action buttons */}
       {(repository || liveUrl || project.postUrl) && (
-        <div className="mt-6 flex flex-wrap justify-center gap-8">
+        <div className="mt-5 flex flex-wrap gap-3">
           {repository && (
             <a
               href={repository}
@@ -130,7 +96,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               onMouseEnter={playBlip}
             >
               <Icons.github className="size-4" />
-              Github
+              GitHub
             </a>
           )}
           {liveUrl && (
@@ -138,14 +104,11 @@ export function ProjectDetail({ project }: { project: Project }) {
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="manas-btn manas-btn-dark group"
+              className="manas-btn manas-btn-dark"
               onMouseEnter={playBlip}
             >
-              <Globe
-                size={16}
-                className="transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[180deg]"
-              />
-              Visit Live
+              <Globe size={16} aria-hidden />
+              Open live site
             </a>
           )}
           {project.postUrl && (
@@ -167,7 +130,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       {/* Description */}
       <div
-        className="mt-6 space-y-4 text-[15px]"
+        className="mt-6 max-w-[70ch] space-y-4 text-base leading-relaxed"
         style={{ color: "var(--manas-text)" }}
       >
         {paragraphs.map((p, i) => (
@@ -181,10 +144,10 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       {/* Stack */}
       <h2
-        className="mt-6 mb-4 font-mono text-lg font-semibold"
+        className="mt-6 mb-4 text-xl font-semibold"
         style={{ color: "var(--manas-text)" }}
       >
-        Stack used
+        Skills and tools
       </h2>
       <div className="flex flex-wrap gap-2">
         {project.skills.map((skill) => {

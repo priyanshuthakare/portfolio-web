@@ -2,6 +2,20 @@ import type { Project } from "../types/projects"
 
 export const PROJECTS: Project[] = [
   {
+    id: "rushmark",
+    title: "Rushmark",
+    period: { start: "11.2026" },
+    link: "https://rushmark.0xpriyanshu.me/",
+    liveUrl: "https://rushmark.0xpriyanshu.me/",
+    image: "/projects/rushmark.png",
+    summary:
+      "Find highlights in long streams and cut them into captioned vertical clips.",
+    status: "Live",
+    skills: ["Video processing", "Transcription", "Highlight detection"],
+    description:
+      "Rushmark runs on your own machine. Start with a video file, paste a YouTube, Twitch or Kick replay, or follow a creator to record their next stream.\n\nUse the transcript and your AI model to find highlights, or let Rushmark pick out loud moments with speech. Trim the clip, edit its hook and captions, then download it in 9:16 or publish it to a connected account.",
+  },
+  {
     id: "bellwize",
     title: "BellWize",
     period: {

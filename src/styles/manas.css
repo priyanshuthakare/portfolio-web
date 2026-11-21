@@ -1,158 +1,187 @@
-/* manasr.dev-style blueprint design system. Scoped under .manas-root. */
-/* Default (light) theme vars live on :root so the theme provider can override them. */
-
+/* Portfolio themes share these tokens with the creative theme switcher. */
 :root {
-  --manas-bg: #ffffff;
+  --manas-bg: #fff;
   --manas-text: #18181b;
-  --manas-muted: #71717a;
+  --manas-muted: #595961;
   --manas-border: #e4e4e7;
   --manas-rails: #d4d4d8;
 }
 
 .manas-root {
+  position: relative;
+  min-height: 100vh;
   background: var(--manas-bg);
   color: var(--manas-text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", monospace;
-  min-height: 100vh;
-  position: relative;
-  transition:
-    background-color 1s ease,
-    color 1s ease,
-    border-color 1s ease;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
-
-.manas-root * {
-  transition-property: background-color, color, border-color;
-  transition-duration: 1s;
-  transition-timing-function: ease;
+.manas-root :is(h1, h2, h3) {
+  text-wrap: balance;
 }
-
-/* Fixed vertical dashed rails flanking the content column */
+.manas-root p {
+  text-wrap: pretty;
+}
+.manas-root :is(a, button):focus-visible,
+.manas-btn:focus-visible {
+  outline: 2px solid var(--manas-text);
+  outline-offset: 4px;
+}
+.manas-column {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 0 clamp(1.5rem, 5vw, 3.5rem) 5rem;
+}
 .manas-rail {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 0;
-  border-left: 1px dashed var(--manas-rails);
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px dashed var(--manas-rails);
   pointer-events: none;
-  z-index: 1;
 }
 .manas-rail-left {
-  left: calc(50% - 320px - 48px);
+  left: max(0.5rem, calc(50% - 30rem));
 }
 .manas-rail-right {
-  left: calc(50% + 320px + 48px);
+  right: max(0.5rem, calc(50% - 30rem));
 }
-@media (max-width: 800px) {
-  .manas-rail-left {
-    left: 12px;
-  }
-  .manas-rail-right {
-    left: auto;
-    right: 12px;
-  }
-}
-
-/* Centered content column */
-.manas-column {
-  position: relative;
-  z-index: 2;
-  max-width: 640px;
-  margin: 0 auto;
-  /* Keep the fixed sound toggle from covering the last lines on small screens. */
-  padding: 0 16px 72px;
-}
-
-/* Wider reading column on large screens, with rails kept in sync. */
-@media (min-width: 1024px) {
-  .manas-column {
-    max-width: 720px;
-  }
-  .manas-rail-left {
-    left: calc(50% - 360px - 48px);
-  }
-  .manas-rail-right {
-    left: calc(50% + 360px + 48px);
-  }
-}
-
-/* Dot grid band */
 .manas-dotgrid {
-  width: 100%;
   background-image: radial-gradient(var(--manas-rails) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-size: 12px 12px;
 }
-
-/* Dashed horizontal divider between sections */
 .manas-hdivider {
-  border-top: 1px dashed var(--manas-rails);
-  width: 100%;
+  border-top: 1px solid var(--manas-border);
 }
-
-/* Section title */
 .manas-section-title {
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  text-align: left;
-  color: var(--manas-text);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
-
-/* Rounded-lg button base */
-.manas-btn {
+.manas-btn,
+.manas-pill,
+.manas-text-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border-radius: 8px;
-  padding: 8px 14px;
-  font-size: 14px;
-  font-family: inherit;
-  cursor: pointer;
-  border: 1px solid var(--manas-border);
+  justify-content: center;
+  gap: 0.45rem;
   text-decoration: none;
-  white-space: nowrap;
+}
+.manas-btn,
+.manas-pill {
+  border: 1px solid var(--manas-border);
+  color: var(--manas-text);
+  background: var(--manas-bg);
+}
+.manas-btn {
+  min-height: 44px;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+  cursor: pointer;
 }
 .manas-btn-dark {
-  background: #27272a;
-  color: #fafafa;
-  border-color: #27272a;
-  font-weight: 600;
+  border-color: var(--manas-text);
+  background: var(--manas-text);
+  color: var(--manas-bg);
 }
 .manas-btn-dark:hover {
-  background: #18181b;
+  opacity: 0.85;
 }
-.manas-btn-light {
-  background: var(--manas-bg);
-  color: var(--manas-text);
-}
-.manas-btn-light:hover {
+.manas-btn-light:hover,
+a.manas-pill:hover,
+button.manas-pill:hover {
   background: var(--manas-border);
 }
-
-/* Social / skill pill */
 .manas-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--manas-border);
-  border-radius: 9999px;
-  padding: 4px 12px;
-  font-size: 13px;
-  font-family: inherit;
-  color: var(--manas-text);
-  background: var(--manas-bg);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.manas-pill:hover {
-  background: var(--manas-border);
+  border-radius: 6px;
+  padding: 0.36rem 0.65rem;
+  font-size: 0.85rem;
 }
 .manas-pill svg {
   width: 14px;
   height: 14px;
 }
-
-/* No OS dark-mode override — site defaults to light always.
-   Dark creative themes (midnight/violet/ember) are available via the paintbrush. */
+.manas-text-link {
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-underline-offset: 4px;
+}
+.manas-text-link:hover,
+.manas-project-title a:hover {
+  text-decoration: underline;
+}
+.manas-project-section {
+  margin-top: clamp(3rem, 8vw, 5.5rem);
+  scroll-margin-top: 1.5rem;
+}
+.manas-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  border-top: 1px solid var(--manas-rails);
+  padding-block: 1.4rem;
+}
+.manas-project-grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem) 2rem;
+}
+.manas-project {
+  min-width: 0;
+}
+.manas-project-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--manas-border);
+}
+.manas-project-status {
+  margin-block: 1rem 0.25rem;
+  color: var(--manas-muted);
+  font:
+    0.8rem/1.5 var(--font-geist-mono),
+    monospace;
+}
+.manas-project-title {
+  font-size: 1.5rem;
+  font-weight: 630;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-underline-offset: 4px;
+}
+.manas-project-featured .manas-project-title {
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+}
+.manas-project-summary {
+  margin-top: 0.5rem;
+  max-width: 60ch;
+  color: var(--manas-muted);
+  line-height: 1.55;
+}
+@media (min-width: 640px) {
+  .manas-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .manas-project-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--manas-border);
+    padding-bottom: 2rem;
+  }
+  .manas-project-featured .manas-project-status {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manas-root *,
+  .manas-root *::before,
+  .manas-root *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

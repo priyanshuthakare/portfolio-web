@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { Brush, CalendarDays, Mail, RotateCcw } from "lucide-react"
 
@@ -8,83 +8,8 @@ import { USER } from "@/features/portfolio/data/user"
 
 import { GithubHeatmap } from "./github-heatmap"
 import { DotGrid } from "./manas-layout"
+import { SoundToggle } from "./sound-toggle"
 import { useManasTheme } from "./theme-provider"
-
-const ROLES = [
-  "Founder, AI Automation Engineer",
-  "Full-Stack Developer",
-  "AI Automation Builder",
-  "Blockchain Developer",
-]
-
-const SCRAMBLE_CHARS = "!<>-_\\/[]{}—=+*^?#"
-
-function useScrambleRole(roles: string[]) {
-  const [display, setDisplay] = useState(roles[0])
-
-  useEffect(() => {
-    let roleIdx = 0
-    let frame: number
-    let timeout: ReturnType<typeof setTimeout>
-
-    const scrambleTo = (target: string) => {
-      const start = performance.now()
-      const duration = 900
-      const tick = (now: number) => {
-        const elapsed = now - start
-        const progress = Math.min(elapsed / duration, 1)
-        const revealCount = Math.floor(progress * target.length)
-        let out = target.slice(0, revealCount)
-        for (let i = revealCount; i < target.length; i++) {
-          out +=
-            target[i] === " "
-              ? " "
-              : SCRAMBLE_CHARS[
-                  Math.floor(Math.random() * SCRAMBLE_CHARS.length)
-                ]
-        }
-        setDisplay(out)
-        if (progress < 1) {
-          frame = requestAnimationFrame(tick)
-        } else {
-          timeout = setTimeout(() => {
-            roleIdx = (roleIdx + 1) % roles.length
-            scrambleTo(roles[roleIdx])
-          }, 4000)
-        }
-      }
-      frame = requestAnimationFrame(tick)
-    }
-
-    timeout = setTimeout(() => {
-      roleIdx = 1 % roles.length
-      scrambleTo(roles[roleIdx])
-    }, 4000)
-
-    return () => {
-      cancelAnimationFrame(frame)
-      clearTimeout(timeout)
-    }
-  }, [roles])
-
-  return display
-}
-
-function bioParagraphs(): string[] {
-  const about = USER.about
-  // Split into 3 roughly equal paragraphs on sentence boundaries
-  const sentences = about.match(/[^.!?]+[.!?]+/g) ?? [about]
-  const per = Math.ceil(sentences.length / 3)
-  const paras: string[] = []
-  for (let i = 0; i < 3; i++) {
-    const chunk = sentences
-      .slice(i * per, (i + 1) * per)
-      .join(" ")
-      .trim()
-    if (chunk) paras.push(chunk)
-  }
-  return paras
-}
 
 function decodeEmail(): string {
   try {
@@ -96,9 +21,7 @@ function decodeEmail(): string {
 
 export function Hero() {
   const { cycleTheme, resetTheme, themeId, playBlip } = useManasTheme()
-  const role = useScrambleRole(ROLES)
   const email = decodeEmail()
-  const paras = bioParagraphs()
 
   const socials = [
     {
@@ -132,16 +55,17 @@ export function Hero() {
 
   return (
     <section>
-      <DotGrid className="h-[72px] sm:h-[120px]" />
+      <DotGrid className="h-6 sm:h-10" />
 
       {/* Site nav + theme controls */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
         <nav
           aria-label="Site"
-          className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs"
+          className="flex flex-wrap items-center gap-x-4 text-sm"
         >
           {(
             [
+              { href: "#projects", label: "Projects" },
               { href: "/blog", label: "Blog" },
               { href: "/sponsors", label: "Sponsors" },
               { href: "/testimonials", label: "Testimonials" },
@@ -150,7 +74,7 @@ export function Hero() {
             <Link
               key={item.href}
               href={item.href}
-              className="underline-offset-2 hover:underline"
+              className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
               style={{ color: "var(--manas-muted)" }}
               onMouseEnter={playBlip}
             >
@@ -160,6 +84,7 @@ export function Hero() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SoundToggle />
           {themeId !== "default" && (
             <button
               type="button"
@@ -198,44 +123,32 @@ export function Hero() {
       </div>
 
       {/* Avatar + name + role */}
-      <div className="mt-4 flex items-start gap-4">
-        <img
+      <div className="mt-8 flex items-center gap-4 sm:mt-12 sm:gap-6">
+        <Image
+          unoptimized
           src={USER.avatar}
-          alt={USER.displayName}
+          alt=""
           width={95}
           height={95}
-          className="shrink-0 rounded-lg"
-          style={{
-            border: "4px solid #fff",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-          }}
+          className="size-16 shrink-0 rounded-lg object-cover sm:size-24"
         />
         <div className="min-w-0">
           <h1
-            className="text-2xl leading-tight font-bold sm:text-[40px]"
+            className="text-[clamp(1.85rem,5.6vw,3.5rem)] leading-none font-semibold"
             style={{ letterSpacing: "-0.02em", color: "var(--manas-text)" }}
           >
             {USER.displayName}
           </h1>
-          <p
-            className="mt-1 text-sm"
-            style={{ color: "var(--manas-muted)" }}
-            aria-live="polite"
-          >
-            {role}
+          <p className="mt-1 text-sm" style={{ color: "var(--manas-muted)" }}>
+            {USER.flipSentences[0]}
           </p>
         </div>
       </div>
 
       {/* Bio */}
-      <div
-        className="mt-4 space-y-4 text-[15px]"
-        style={{ color: "var(--manas-text)" }}
-      >
-        {paras.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </div>
+      <p className="mt-6 max-w-[65ch] text-base leading-relaxed sm:text-lg">
+        {USER.about}
+      </p>
 
       {/* CTA buttons */}
       <div className="mt-6 flex flex-wrap gap-3">
@@ -260,18 +173,18 @@ export function Hero() {
       </div>
 
       {/* Socials */}
-      <p className="mt-6 text-sm" style={{ color: "var(--manas-muted)" }}>
-        Here are my{" "}
-        <strong style={{ color: "var(--manas-text)" }}>socials</strong>
-      </p>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div
+        aria-label="Social profiles"
+        role="group"
+        className="mt-4 flex flex-wrap gap-x-5"
+      >
         {socials.map((s) => (
           <a
             key={s.label}
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="manas-pill"
+            className="manas-text-link [&_svg]:size-3.5"
             onMouseEnter={playBlip}
           >
             {s.icon}

@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 
-import {
-  DotGrid,
-  ManasLayout,
-  SectionDivider,
-} from "@/features/manas/manas-layout"
+import { ManasLayout } from "@/features/manas/manas-layout"
 import { ProjectCard } from "@/features/manas/project-card"
 import { ManasThemeProvider } from "@/features/manas/theme-provider"
 import { PROJECTS } from "@/features/portfolio/data/projects"
@@ -18,33 +16,30 @@ export default function ProjectsPage() {
   return (
     <ManasThemeProvider>
       <ManasLayout>
-        <DotGrid className="h-[56px] sm:h-[80px]" />
-        <SectionDivider />
-        <h1 className="manas-section-title mt-6 mb-6">Projects</h1>
-
-        <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
-
-        <p
-          className="mt-10 mb-6 text-sm"
-          style={{ color: "var(--manas-muted)" }}
-        >
-          For more cool projects, visit my{" "}
+        <Link href="/#projects" className="manas-text-link mt-6">
+          <ArrowLeft size={16} aria-hidden /> Back to portfolio
+        </Link>
+        <div className="manas-section-header mt-8">
+          <h1 className="manas-section-title">Projects</h1>
           <a
             href="https://github.com/priyanshuthakare"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2"
-            style={{ color: "var(--manas-text)" }}
+            className="manas-text-link"
           >
-            Github
+            More on GitHub <ArrowUpRight size={16} aria-hidden />
           </a>
-          .
-        </p>
-        <DotGrid className="h-[56px] sm:h-[80px]" />
+        </div>
+        <div className="manas-project-grid">
+          {PROJECTS.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              heading="h2"
+              featured={index === 0}
+            />
+          ))}
+        </div>
       </ManasLayout>
     </ManasThemeProvider>
   )
