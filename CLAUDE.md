@@ -22,3 +22,12 @@ When you import a new package, add it to `package.json` in the same change (for 
 
 If you're connected to October's bus (the october-bus MCP tools), you can bring on helper agents instead of doing everything yourself. When a task splits into independent parts, `add_terminal` (or `add_chat`) with an `agent` for each part — use `isolate:true` when several will touch the same repo — then drive each with `send_to_node` and coordinate via `message_peer`. A spawned agent is auto-connected to you, so you can message it right away; `wait_for_nodes` fans work back in when they finish.
 <!-- october:canvas-guide:end -->
+
+<!-- october:skills:start -->
+# Skills available in this project (October)
+
+You have the skills below installed. When the user's request matches one, follow it — the full
+instructions live in the referenced `SKILL.md`; read that file before acting.
+
+- Website Cloner (/clone-website) — when the user wants to clone/replicate/rebuild/copy a website or page, follow `.claude/skills/clone-website/SKILL.md` (needs a connected browser; pass the target URL).
+<!-- october:skills:end -->

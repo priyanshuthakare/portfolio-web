@@ -31,7 +31,6 @@ const MONTHS = [
 ]
 
 function levelColor(level: number, themeId: string): string {
-  // Green scale for default/light themes, theme-tinted for creative ones
   const dark =
     themeId === "midnight" || themeId === "violet" || themeId === "ember"
   if (dark) {
@@ -45,16 +44,22 @@ function levelColor(level: number, themeId: string): string {
   )
 }
 
-export function GithubHeatmap() {
+export function GithubHeatmap({
+  username = "priyanshuthakare",
+}: {
+  username?: string
+}) {
   const { playBlip, themeId } = useManasTheme()
   const [days, setDays] = useState<ContributionDay[]>([])
   const [total, setTotal] = useState<number | null>(null)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    const cleanUsername = username.trim()
+    if (!cleanUsername) return
     let cancelled = false
     fetch(
-      "https://github-contributions-api.jogruber.de/v4/priyanshuthakare?y=last"
+      `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(cleanUsername)}?y=last`
     )
       .then((r) =>
         r.ok ? r.json() : Promise.reject(new Error("bad response"))
@@ -62,6 +67,7 @@ export function GithubHeatmap() {
       .then((data: unknown) => {
         if (cancelled) return
         const parsed = data as ApiResponse
+        setFailed(false)
         setDays(parsed.contributions ?? [])
         const totals = parsed.total ?? {}
         const year = Object.keys(totals).sort().pop()
@@ -77,7 +83,7 @@ export function GithubHeatmap() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [username])
 
   if (failed || days.length === 0) {
     if (!failed) return null
@@ -88,10 +94,8 @@ export function GithubHeatmap() {
     )
   }
 
-  // Group into weeks (columns), 7 rows
   const weeks: ContributionDay[][] = []
   let current: ContributionDay[] = []
-  // Pad first week to start on Sunday
   const firstDate = new Date(days[0].date)
   const padCount = firstDate.getDay()
   for (let i = 0; i < padCount; i++)
@@ -108,7 +112,6 @@ export function GithubHeatmap() {
     weeks.push(current)
   }
 
-  // Month labels: first week index where month changes
   const monthLabels: { weekIdx: number; label: string }[] = []
   let lastMonth = -1
   weeks.forEach((week, wi) => {
@@ -125,12 +128,11 @@ export function GithubHeatmap() {
   return (
     <div>
       <p className="mb-2 text-xs" style={{ color: "var(--manas-muted)" }}>
-        priyanshuthakare on GitHub — {total ?? "…"} contributions in the last 12
+        {username} on GitHub — {total ?? "…"} contributions in the last 12
         months
       </p>
       <div className="overflow-x-auto pb-2">
         <div className="inline-block min-w-full">
-          {/* Month labels */}
           <div className="mb-1 flex gap-[3px]" style={{ paddingLeft: 0 }}>
             {weeks.map((_, wi) => {
               const label = monthLabels.find((l) => l.weekIdx === wi)
@@ -145,7 +147,6 @@ export function GithubHeatmap() {
               )
             })}
           </div>
-          {/* Grid */}
           <div className="flex gap-[3px]">
             {weeks.map((week, wi) => (
               <div key={wi} className="flex flex-col gap-[3px]">
@@ -174,7 +175,6 @@ export function GithubHeatmap() {
           </div>
         </div>
       </div>
-      {/* Legend */}
       <div
         className="mt-1 flex items-center gap-1 text-[11px]"
         style={{ color: "var(--manas-muted)" }}

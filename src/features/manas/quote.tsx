@@ -1,15 +1,23 @@
+import { SEED_PORTFOLIO_CONTENT } from "@/features/portfolio/data/seed-content"
+import type { PortfolioContent } from "@/features/portfolio/types/portfolio-content"
+
 import { SectionDivider } from "./manas-layout"
 
-export function Quote() {
+export function Quote({
+  quote = SEED_PORTFOLIO_CONTENT.quote,
+}: {
+  quote?: PortfolioContent["quote"]
+}) {
+  if (!quote.visible) return null
+
   return (
     <figure className="mt-12">
       <SectionDivider />
       <blockquote className="mt-10 max-w-[38ch] font-serif text-2xl leading-snug text-pretty sm:text-3xl">
-        “The first principle is that you must not fool yourself &mdash; and you
-        are the easiest person to fool”
+        &ldquo;{quote.text}&rdquo;
       </blockquote>
       <figcaption className="mt-4 text-sm text-[var(--manas-muted)]">
-        Richard Feynman
+        {quote.author}
       </figcaption>
     </figure>
   )

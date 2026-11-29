@@ -1,24 +1,40 @@
 import type { User } from "@/features/portfolio/types/user"
 
+import { SEED_PORTFOLIO_CONTENT } from "./seed-content"
+
+function encodeBase64(value: string): string {
+  if (typeof Buffer !== "undefined") {
+    return Buffer.from(value, "utf8").toString("base64")
+  }
+  const bytes = new TextEncoder().encode(value)
+  let binary = ""
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte)
+  }
+  return btoa(binary)
+}
+
+const hero = SEED_PORTFOLIO_CONTENT.hero
+
 export const USER: User = {
-  firstName: "Priyanshu",
-  lastName: "Thakare",
-  displayName: "Priyanshu Thakare",
-  username: "priyanshuthakare",
+  firstName: hero.displayName.split(" ")[0] || "Priyanshu",
+  lastName: hero.displayName.split(" ").slice(1).join(" ") || "Thakare",
+  displayName: hero.displayName,
+  username: hero.githubUsername || "priyanshuthakare",
   gender: "male",
   pronouns: "he/him",
   bio: "Product-minded full-stack engineer who ships. Built BellWize, a live B2B churn-prevention SaaS, plus a live Android app and AI automation systems running in production for paying clients.",
   flipSentences: [
-    "Founder & Full-Stack AI Engineer",
+    hero.role,
     "Shipping production-ready products.",
     "Open for freelance and full-time roles.",
   ],
   address: "Maharashtra, India",
   phoneNumberB64: "KzkxOTY5OTA3NTcxOA==",
-  emailB64: "cHJpeWFuc2h1dGhha2FyZTE0QGdtYWlsLmNvbQ==",
+  emailB64: encodeBase64(hero.email),
   website: "https://0xpriyanshu.me",
-  bookingUrl: "https://cal.com/priyanshuthakare",
-  jobTitle: "Founder, AI Automation Engineer",
+  bookingUrl: hero.bookingUrl,
+  jobTitle: hero.role,
   jobs: [
     {
       title: "Founder, AI Automation Engineer",
@@ -39,14 +55,13 @@ export const USER: User = {
       experienceId: "growth-magnet",
     },
   ],
-  about:
-    "I'm Priyanshu Thakare, a product-minded full-stack engineer who ships. I built BellWize, a live B2B SaaS that predicts client churn for agencies, plus a live Android app and AI automation systems running in production for paying clients. Top-25 finalist of 9,000+ teams at IIT Bombay's NEC 2025. I take ambiguous problems from idea to deployed product on my own: schema, API, integrations, payments, auth, and monitoring.",
-  avatar: "https://github.com/priyanshuthakare.png",
+  about: hero.bio,
+  avatar: hero.avatar,
   avatarVariants: {
-    lightOff: "https://github.com/priyanshuthakare.png",
-    lightOn: "https://github.com/priyanshuthakare.png",
-    darkOff: "https://github.com/priyanshuthakare.png",
-    darkOn: "https://github.com/priyanshuthakare.png",
+    lightOff: hero.avatar,
+    lightOn: hero.avatar,
+    darkOff: hero.avatar,
+    darkOn: hero.avatar,
   },
   ogImage: "/og",
   namePronunciationUrl: "",

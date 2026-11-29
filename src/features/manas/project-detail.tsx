@@ -12,7 +12,6 @@ import type { Project } from "@/features/portfolio/types/projects"
 import { DotGrid, ManasLayout, SectionDivider } from "./manas-layout"
 import { useManasTheme } from "./theme-provider"
 
-/** Official sites for stack chips. */
 const STACK_URLS: Record<string, string> = {
   React: "https://react.dev",
   "Next.js": "https://nextjs.org",
@@ -69,10 +68,10 @@ export function ProjectDetail({ project }: { project: Project }) {
         </p>
       )}
 
-      {/* Hero frame */}
       {project.image && (
         <div className="manas-project-preview mt-4">
           <Image
+            unoptimized={project.image.startsWith("http")}
             src={project.image}
             alt={`${project.title} preview`}
             fill
@@ -84,7 +83,6 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       )}
 
-      {/* Action buttons */}
       {(repository || liveUrl || project.postUrl) && (
         <div className="mt-5 flex flex-wrap gap-3">
           {repository && (
@@ -128,7 +126,6 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <SectionDivider className="mt-8" />
 
-      {/* Description */}
       <div
         className="mt-6 max-w-[70ch] space-y-4 text-base leading-relaxed"
         style={{ color: "var(--manas-text)" }}
@@ -142,7 +139,6 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <SectionDivider className="mt-8" />
 
-      {/* Stack */}
       <h2
         className="mt-6 mb-4 text-xl font-semibold"
         style={{ color: "var(--manas-text)" }}
@@ -175,8 +171,14 @@ export function ProjectDetail({ project }: { project: Project }) {
   )
 }
 
-export function ProjectDetailPage({ slug }: { slug: string }) {
-  const project = getProject(slug)
+export function ProjectDetailPage({
+  slug,
+  project: providedProject,
+}: {
+  slug: string
+  project?: Project
+}) {
+  const project = providedProject ?? getProject(slug)
   if (!project) notFound()
   return <ProjectDetail project={project} />
 }

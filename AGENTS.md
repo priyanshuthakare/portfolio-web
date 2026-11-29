@@ -65,3 +65,12 @@ pnpm format:write    # Prettier
 pnpm check-types     # Type checking
 pnpm registry:build  # Build shadcn registry
 ```
+
+<!-- october:skills:start -->
+# Skills available in this project (October)
+
+You have the skills below installed. When the user's request matches one, follow it — the full
+instructions live in the referenced `SKILL.md`; read that file before acting.
+
+- Website Cloner (/clone-website) — when the user wants to clone/replicate/rebuild/copy a website or page, follow `.claude/skills/clone-website/SKILL.md` (needs a connected browser; pass the target URL).
+<!-- october:skills:end -->

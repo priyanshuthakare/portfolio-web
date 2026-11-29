@@ -5,14 +5,19 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { ManasLayout } from "@/features/manas/manas-layout"
 import { ProjectCard } from "@/features/manas/project-card"
 import { ManasThemeProvider } from "@/features/manas/theme-provider"
-import { PROJECTS } from "@/features/portfolio/data/projects"
+import { readPortfolioContent } from "@/features/portfolio/data/portfolio-store"
 
 export const metadata: Metadata = {
   title: "Projects",
   description: "All projects by Priyanshu Thakare.",
 }
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const content = await readPortfolioContent()
+  const githubHref = content.hero.githubUsername
+    ? `https://github.com/${content.hero.githubUsername}`
+    : "https://github.com/priyanshuthakare"
+
   return (
     <ManasThemeProvider>
       <ManasLayout>
@@ -22,7 +27,7 @@ export default function ProjectsPage() {
         <div className="manas-section-header mt-8">
           <h1 className="manas-section-title">Projects</h1>
           <a
-            href="https://github.com/priyanshuthakare"
+            href={githubHref}
             target="_blank"
             rel="noopener noreferrer"
             className="manas-text-link"
@@ -31,7 +36,7 @@ export default function ProjectsPage() {
           </a>
         </div>
         <div className="manas-project-grid">
-          {PROJECTS.map((project, index) => (
+          {content.projects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}

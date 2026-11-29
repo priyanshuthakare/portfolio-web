@@ -4,7 +4,11 @@ import { useState } from "react"
 import { ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { EXPERIENCES } from "@/features/portfolio/data/experiences"
+import { SEED_PORTFOLIO_CONTENT } from "@/features/portfolio/data/seed-content"
+import type {
+  PortfolioContent,
+  PortfolioExperience,
+} from "@/features/portfolio/types/portfolio-content"
 
 import { SectionDivider } from "./manas-layout"
 import { useManasTheme } from "./theme-provider"
@@ -24,8 +28,7 @@ const MONTH_NAMES = [
   "Dec",
 ]
 
-function formatDate(raw: string): string {
-  // "MM.YYYY" -> "Mon, YYYY"; "YYYY" -> "YYYY"
+export function formatExperienceDate(raw: string): string {
   const m = raw.match(/^(\d{2})\.(\d{4})$/)
   if (m) {
     const month = MONTH_NAMES[parseInt(m[1], 10) - 1] ?? m[1]
@@ -34,11 +37,11 @@ function formatDate(raw: string): string {
   return raw
 }
 
-function formatPeriod(start: string, end?: string): string {
-  return `${formatDate(start)} - ${end ? formatDate(end) : "Present"}`
+export function formatExperiencePeriod(start: string, end?: string): string {
+  return `${formatExperienceDate(start)} - ${end ? formatExperienceDate(end) : "Present"}`
 }
 
-function initials(name: string): string {
+export function companyInitials(name: string): string {
   return name
     .split(/[\s,]+/)
     .filter(Boolean)
@@ -47,7 +50,7 @@ function initials(name: string): string {
     .join("")
 }
 
-function bullets(description?: string): string[] {
+export function parseExperienceBullets(description?: string): string[] {
   if (!description) return []
   return description
     .split("\n")
@@ -55,17 +58,24 @@ function bullets(description?: string): string[] {
     .filter(Boolean)
 }
 
-export function Experiences() {
+export function Experiences({
+  section = SEED_PORTFOLIO_CONTENT.experiencesSection,
+  experiences = SEED_PORTFOLIO_CONTENT.experiences,
+}: {
+  section?: PortfolioContent["experiencesSection"]
+  experiences?: PortfolioExperience[]
+}) {
   const { playBlip } = useManasTheme()
   const [open, setOpen] = useState<Record<string, boolean>>({})
 
-  // Skip the "Education" entry to match the portfolio focus (keep 3 work entries)
-  const entries = EXPERIENCES.filter((e) => e.id !== "education")
+  if (!section.visible) return null
+
+  const entries = experiences.filter((e) => !e.hidden)
 
   return (
-    <section className="mt-12">
+    <section id="experience" className="mt-12">
       <SectionDivider />
-      <h2 className="manas-section-title mt-6 mb-6">Experiences</h2>
+      <h2 className="manas-section-title mt-6 mb-6">{section.heading}</h2>
 
       <div className="space-y-4">
         {entries.map((exp) => {
@@ -91,7 +101,6 @@ export function Experiences() {
                 className="flex w-full items-start gap-3 text-left"
                 aria-expanded={isOpen}
               >
-                {/* Initials logo */}
                 <span
                   className="flex shrink-0 items-center justify-center rounded-md text-sm font-bold"
                   style={{
@@ -102,7 +111,7 @@ export function Experiences() {
                     background: "var(--manas-bg)",
                   }}
                 >
-                  {initials(exp.companyName)}
+                  {companyInitials(exp.companyName)}
                 </span>
 
                 <span className="min-w-0 flex-1">
@@ -138,7 +147,7 @@ export function Experiences() {
                     className="block text-[13px]"
                     style={{ color: "var(--manas-muted)" }}
                   >
-                    {formatPeriod(
+                    {formatExperiencePeriod(
                       pos.employmentPeriod.start,
                       pos.employmentPeriod.end
                     )}
@@ -159,7 +168,7 @@ export function Experiences() {
                   className="mt-3 ml-[52px] list-disc space-y-1.5 pl-4 text-[15px]"
                   style={{ color: "var(--manas-text)" }}
                 >
-                  {bullets(pos.description).map((b, i) => (
+                  {parseExperienceBullets(pos.description).map((b, i) => (
                     <li key={i}>{b}</li>
                   ))}
                 </ul>

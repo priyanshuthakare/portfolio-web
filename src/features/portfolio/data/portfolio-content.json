@@ -1,0 +1,556 @@
+{
+  "hero": {
+    "navLinks": [
+      {
+        "id": "projects",
+        "label": "Projects",
+        "href": "#projects"
+      },
+      {
+        "id": "blog",
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "id": "sponsors",
+        "label": "Sponsors",
+        "href": "/sponsors"
+      },
+      {
+        "id": "testimonials",
+        "label": "Testimonials",
+        "href": "/testimonials"
+      }
+    ],
+    "avatar": "https://github.com/priyanshuthakare.png",
+    "displayName": "Priyanshu Thakare",
+    "role": "Founder & Full-Stack AI Engineer",
+    "bio": "I'm Priyanshu Thakare, a product-minded full-stack engineer who ships. I built BellWize, a live B2B SaaS that predicts client churn for agencies, plus a live Android app and AI automation systems running in production for paying clients. Top-25 finalist of 9,000+ teams at IIT Bombay's NEC 2025. I take ambiguous problems from idea to deployed product on my own: schema, API, integrations, payments, auth, and monitoring.",
+    "bookingLabel": "Book a call",
+    "bookingUrl": "https://cal.com/priyanshuthakare",
+    "emailLabel": "Send an email",
+    "email": "priyanshuthakare14@gmail.com",
+    "socials": [
+      {
+        "id": "github",
+        "label": "GitHub",
+        "href": "https://github.com/priyanshuthakare",
+        "platform": "github"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/in/priyaannsshhu",
+        "platform": "linkedin"
+      },
+      {
+        "id": "x",
+        "label": "X",
+        "href": "https://x.com/priyaannsshhu",
+        "platform": "x"
+      }
+    ],
+    "githubUsername": "priyanshuthakare",
+    "showGithubHeatmap": true
+  },
+  "projectsSection": {
+    "heading": "Selected projects",
+    "allProjectsLabel": "All projects",
+    "featuredCount": 3,
+    "visible": true
+  },
+  "projects": [
+    {
+      "id": "rushmark",
+      "title": "Rushmark",
+      "period": {
+        "start": "11.2026"
+      },
+      "link": "https://rushmark.0xpriyanshu.me/",
+      "image": "/projects/rushmark.png",
+      "liveUrl": "https://rushmark.0xpriyanshu.me/",
+      "summary": "Find highlights in long streams and cut them into captioned vertical clips.",
+      "status": "Live",
+      "skills": [
+        "Video processing",
+        "Transcription",
+        "Highlight detection"
+      ],
+      "description": "Rushmark runs on your own machine. Start with a video file, paste a YouTube, Twitch or Kick replay, or follow a creator to record their next stream.\n\nUse the transcript and your AI model to find highlights, or let Rushmark pick out loud moments with speech. Trim the clip, edit its hook and captions, then download it in 9:16 or publish it to a connected account."
+    },
+    {
+      "id": "bellwize",
+      "title": "BellWize",
+      "period": {
+        "start": "08.2025"
+      },
+      "link": "https://bellwize.app",
+      "image": "/projects/bellwize.png",
+      "imagePosition": "center 46%",
+      "liveUrl": "https://bellwize.app",
+      "summary": "Client retention and churn-prevention SaaS that turns 100+ signals into health scores.",
+      "status": "Live",
+      "skills": [
+        "Next.js",
+        "TypeScript",
+        "FastAPI",
+        "PostgreSQL",
+        "Supabase"
+      ],
+      "description": "BellWize is a live B2B SaaS I built and launched solo: DB schema, REST API, Google OAuth and magic-link auth, row-level security, and transactional email alerts via Resend.\n\nThe core is the Churn Shield engine, a 4-stage pipeline (ingestion, feature extraction, scoring, alerting) that turns 100+ client signals into health scores and early-warning alerts. Integrated Paddle for payments, configured custom-domain email (SPF, DKIM, DMARC) and deployed on Vercel. Owned product, GTM and outreach end to end.",
+      "isExpanded": true
+    },
+    {
+      "id": "ayurchain",
+      "title": "AyurChain",
+      "period": {
+        "start": "01.2025"
+      },
+      "link": "https://ayurchain-beta.vercel.app/",
+      "image": "/projects/ayurchain.png",
+      "imagePosition": "center 48%",
+      "liveUrl": "https://ayurchain-beta.vercel.app/",
+      "summary": "Privacy-preserving supply chain on Polygon. NEC 2025 finalist, rank 25 of 9,000+ teams.",
+      "status": "Beta",
+      "skills": [
+        "Solidity",
+        "Polygon",
+        "Kafka",
+        "Python",
+        "React"
+      ],
+      "description": "AyurChain is a privacy-preserving supply-chain system architected on Polygon: smart contracts, zero-knowledge proof circuits, ML models (BERT, XGBoost), Kafka streaming, ESP32 IoT sensors and a React frontend.\n\nFinalist at NEC 2025 (IIT Bombay), ranked 25 of 9,000+ teams. Every transfer event is written as an immutable record and mapped to a verified lot timeline, with QR lookups resolving each product batch to its historical chain of custody. In controlled internal demos, scan-to-history responses stayed under 450ms median latency for cached batches."
+    },
+    {
+      "id": "stability-os",
+      "title": "Stability OS",
+      "period": {
+        "start": "03.2026"
+      },
+      "link": "https://github.com/priyanshuthakare/System-OS",
+      "image": "/projects/stability-os.png",
+      "repository": "https://github.com/priyanshuthakare/System-OS",
+      "summary": "Behavioral regulation Android app (live) with a custom 3D brain heatmap.",
+      "status": "Live",
+      "skills": [
+        "Capacitor",
+        "Supabase",
+        "Three.js",
+        "React"
+      ],
+      "description": "Stability OS is a shipped cross-platform mobile app with Supabase auth, a longitudinal scoring system, and a custom 3D brain heatmap rendered with Three.js.\n\nThe core loop ingests interaction events, evaluates intervention rules, and applies environment shifts such as UI constraints, task pacing, or contextual prompts without requiring manual mode changes. In local scenario tests, the system processed 1,200+ interaction events per session with deterministic replay support."
+    },
+    {
+      "id": "threepod",
+      "title": "Threepod",
+      "period": {
+        "start": "10.2026"
+      },
+      "link": "https://github.com/ThreeDpod/ThreeDpod",
+      "image": "/projects/threepod.png",
+      "repository": "https://github.com/ThreeDpod/ThreeDpod",
+      "summary": "AI-native procedural 3D workspace. Pitched at Aavishkar 2026.",
+      "status": "Prototype",
+      "skills": [
+        "React",
+        "Three.js",
+        "AI",
+        "TypeScript"
+      ],
+      "description": "Threepod turns natural language into structured, editable 3D scenes: an AI-native procedural 3D workspace.\n\nPitched at Aavishkar 2026. Built around a structured scene graph so generated layouts stay editable instead of collapsing into a static mesh."
+    },
+    {
+      "id": "grub-boot-loader-theme-windows",
+      "title": "Grub Boot Loader Theme Windows",
+      "period": {
+        "start": "10.2026"
+      },
+      "link": "https://github.com/priyanshuthakare/Grub-Boot-Loader-Theme-Windows",
+      "image": "/projects/grub.png",
+      "repository": "https://github.com/priyanshuthakare/Grub-Boot-Loader-Theme-Windows",
+      "summary": "Open-source GRUB theme extended with Windows (Grub2Win) support.",
+      "status": "Open Source",
+      "skills": [
+        "GRUB",
+        "Windows",
+        "Open Source"
+      ],
+      "description": "Extended an open-source Minecraft GRUB theme with Windows (Grub2Win) support, scheduled-task automation and widescreen fixes.\n\nCovers install automation plus resolution fixes so the theme renders correctly on widescreen displays."
+    }
+  ],
+  "experiencesSection": {
+    "heading": "Experiences",
+    "visible": true
+  },
+  "experiences": [
+    {
+      "id": "aethel-labs",
+      "companyName": "Aethel Labs",
+      "positions": [
+        {
+          "id": "1",
+          "title": "Founder, AI Automation Engineer",
+          "employmentPeriod": {
+            "start": "10.2025"
+          },
+          "employmentType": "Full-time",
+          "description": "- Build and run production agentic automation for 6+ clients across SaaS, Web3 and e-commerce, using Python, n8n, webhooks and LLM reasoning with structured outputs.\n- Cut client manual operations by 40% by automating lead processing, onboarding and reporting; maintain deployments with logging and observability.\n- Apply LangChain, RAG and fine-tuning on live client work; document every workflow for handoff.",
+          "iconKey": "code",
+          "skills": [
+            "Python",
+            "n8n",
+            "LangChain",
+            "RAG",
+            "Automation"
+          ],
+          "isExpanded": true
+        }
+      ],
+      "isCurrentEmployer": true
+    },
+    {
+      "id": "ecell-prmitr",
+      "companyName": "Entrepreneurship Cell, PRMIT&R",
+      "companyWebsite": "https://www.prmitr.in",
+      "positions": [
+        {
+          "id": "1",
+          "title": "Vice President",
+          "employmentPeriod": {
+            "start": "08.2025"
+          },
+          "employmentType": "Leadership",
+          "description": "- Lead a 45-member team and 8+ events a year; mentored 10+ students in Python, AI and cloud.\n- Secured top-25 position (out of 9,000 teams) at NEC'25, IIT Bombay.",
+          "iconKey": "lightbulb",
+          "skills": [
+            "Leadership",
+            "Mentoring",
+            "Python",
+            "AI",
+            "Cloud"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "growth-magnet",
+      "companyName": "Growth Magnet Studio",
+      "companyWebsite": "https://growthmagnetstudio.com",
+      "positions": [
+        {
+          "id": "1",
+          "title": "AI & Automation Intern",
+          "employmentPeriod": {
+            "start": "12.2024",
+            "end": "05.2025"
+          },
+          "employmentType": "Internship",
+          "description": "- Shipped 8+ Python and n8n workflows for lead generation, CRM enrichment and onboarding, with LLM-based classification.\n- Cut onboarding time and manual workload by 35%.",
+          "iconKey": "code",
+          "skills": [
+            "n8n",
+            "Automation",
+            "AI Workflows",
+            "Integrations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technominds",
+      "companyName": "Technominds IP Solutions",
+      "positions": [
+        {
+          "id": "1",
+          "title": "Business Analyst Intern",
+          "employmentPeriod": {
+            "start": "11.2024",
+            "end": "12.2024"
+          },
+          "employmentType": "Internship",
+          "description": "- Built a qualified database of 50+ prospects at a 12% conversion rate and used acquisition data to shape outreach strategy.",
+          "iconKey": "briefcase",
+          "skills": [
+            "Research",
+            "Analysis",
+            "Client Acquisition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "companyName": "Education",
+      "positions": [
+        {
+          "id": "1",
+          "title": "B.Tech, Electronics and Telecommunication (Minor: Computer Science) — PRMIT&R, SGBAU",
+          "employmentPeriod": {
+            "start": "2023",
+            "end": "2027"
+          },
+          "description": "Expected 2027.",
+          "iconKey": "graduation",
+          "skills": [
+            "Electronics",
+            "Computer Science",
+            "IoT"
+          ]
+        }
+      ],
+      "hidden": true
+    }
+  ],
+  "skillsSection": {
+    "heading": "Skills & Technology",
+    "visible": true
+  },
+  "skills": [
+    {
+      "key": "typescript",
+      "title": "TypeScript",
+      "href": "https://www.typescriptlang.org",
+      "iconKey": "typescript",
+      "categories": [
+        "Languages"
+      ]
+    },
+    {
+      "key": "js",
+      "title": "JavaScript",
+      "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "iconKey": "js",
+      "categories": [
+        "Languages"
+      ]
+    },
+    {
+      "key": "python",
+      "title": "Python",
+      "href": "https://www.python.org",
+      "iconKey": "python",
+      "categories": [
+        "Languages"
+      ]
+    },
+    {
+      "key": "react",
+      "title": "React",
+      "href": "https://react.dev",
+      "iconKey": "react",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "nextjs",
+      "title": "Next.js",
+      "href": "https://nextjs.org",
+      "iconKey": "nextjs",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "tailwindcss",
+      "title": "Tailwind CSS",
+      "href": "https://tailwindcss.com",
+      "iconKey": "tailwindcss",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "shadcn-ui",
+      "title": "shadcn/ui",
+      "href": "https://ui.shadcn.com",
+      "iconKey": "shadcn-ui",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "radixui",
+      "title": "Radix UI",
+      "href": "https://www.radix-ui.com",
+      "iconKey": "radixui",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "base-ui",
+      "title": "Base UI",
+      "href": "https://base-ui.com",
+      "iconKey": "base-ui",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "motion",
+      "title": "Motion",
+      "href": "https://motion.dev",
+      "iconKey": "motion",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "tanstack",
+      "title": "TanStack",
+      "href": "https://tanstack.com",
+      "iconKey": "tanstack",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "mobx-state-tree",
+      "title": "MobX-State-Tree",
+      "href": "https://mobx-state-tree.js.org",
+      "iconKey": "mobx-state-tree",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "redux",
+      "title": "Redux",
+      "href": "https://redux.js.org",
+      "iconKey": "redux",
+      "categories": [
+        "Frontend"
+      ]
+    },
+    {
+      "key": "nodejs",
+      "title": "Node.js",
+      "href": "https://nodejs.org",
+      "iconKey": "nodejs",
+      "categories": [
+        "Backend & Database"
+      ]
+    },
+    {
+      "key": "bun",
+      "title": "Bun",
+      "href": "https://bun.sh",
+      "iconKey": "bun",
+      "categories": [
+        "Backend & Database"
+      ]
+    },
+    {
+      "key": "postgresql",
+      "title": "PostgreSQL",
+      "href": "https://www.postgresql.org",
+      "iconKey": "postgresql",
+      "categories": [
+        "Backend & Database"
+      ]
+    },
+    {
+      "key": "mongodb",
+      "title": "MongoDB",
+      "href": "https://www.mongodb.com",
+      "iconKey": "mongodb",
+      "categories": [
+        "Backend & Database"
+      ]
+    },
+    {
+      "key": "redis",
+      "title": "Redis",
+      "href": "https://redis.io",
+      "iconKey": "redis",
+      "categories": [
+        "Backend & Database"
+      ]
+    },
+    {
+      "key": "git",
+      "title": "Git",
+      "href": "https://git-scm.com",
+      "iconKey": "git",
+      "categories": [
+        "Dev Tools & AI"
+      ]
+    },
+    {
+      "key": "docker",
+      "title": "Docker",
+      "href": "https://www.docker.com",
+      "iconKey": "docker",
+      "categories": [
+        "Dev Tools & AI"
+      ]
+    },
+    {
+      "key": "cursor",
+      "title": "Cursor",
+      "href": "https://cursor.com",
+      "iconKey": "cursor",
+      "categories": [
+        "Dev Tools & AI"
+      ]
+    },
+    {
+      "key": "claude",
+      "title": "Claude",
+      "href": "https://claude.ai",
+      "iconKey": "claude",
+      "categories": [
+        "Dev Tools & AI"
+      ]
+    },
+    {
+      "key": "gemini",
+      "title": "Gemini",
+      "href": "https://gemini.google.com",
+      "iconKey": "gemini",
+      "categories": [
+        "Dev Tools & AI"
+      ]
+    },
+    {
+      "key": "chatgpt",
+      "title": "ChatGPT",
+      "href": "https://chatgpt.com",
+      "iconKey": "chatgpt",
+      "categories": [
+        "Dev Tools & AI"
+      ]
+    },
+    {
+      "key": "figma",
+      "title": "Figma",
+      "href": "https://www.figma.com",
+      "iconKey": "figma",
+      "categories": [
+        "Design"
+      ]
+    },
+    {
+      "key": "ps",
+      "title": "Photoshop",
+      "href": "https://www.adobe.com/vn_en/products/photoshop.html",
+      "iconKey": "ps",
+      "categories": [
+        "Design"
+      ]
+    }
+  ],
+  "quote": {
+    "text": "The first principle is that you must not fool yourself — and you are the easiest person to fool",
+    "author": "Richard Feynman",
+    "visible": true
+  },
+  "customSections": [],
+  "sectionOrder": [
+    "projects",
+    "experiences",
+    "skills",
+    "quote"
+  ]
+}

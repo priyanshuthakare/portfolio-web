@@ -1,5 +1,6 @@
 "use client"
 
+import type { Route } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
@@ -18,7 +19,7 @@ export function ProjectCard({
   heading?: "h2" | "h3"
 }) {
   const { playBlip } = useManasTheme()
-  const detailUrl = `/projects/${project.id}` as const
+  const detailUrl = `/projects/${project.id}` as Route
 
   return (
     <article
@@ -29,6 +30,7 @@ export function ProjectCard({
       {project.image && (
         <div className="manas-project-preview">
           <Image
+            unoptimized={project.image.startsWith("http")}
             src={project.image}
             alt={`${project.title} preview`}
             fill
