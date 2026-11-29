@@ -10,16 +10,6 @@
         "id": "blog",
         "label": "Blog",
         "href": "/blog"
-      },
-      {
-        "id": "sponsors",
-        "label": "Sponsors",
-        "href": "/sponsors"
-      },
-      {
-        "id": "testimonials",
-        "label": "Testimonials",
-        "href": "/testimonials"
       }
     ],
     "avatar": "https://github.com/priyanshuthakare.png",
@@ -61,24 +51,6 @@
   },
   "projects": [
     {
-      "id": "rushmark",
-      "title": "Rushmark",
-      "period": {
-        "start": "11.2026"
-      },
-      "link": "https://rushmark.0xpriyanshu.me/",
-      "image": "/projects/rushmark.png",
-      "liveUrl": "https://rushmark.0xpriyanshu.me/",
-      "summary": "Find highlights in long streams and cut them into captioned vertical clips.",
-      "status": "Live",
-      "skills": [
-        "Video processing",
-        "Transcription",
-        "Highlight detection"
-      ],
-      "description": "Rushmark runs on your own machine. Start with a video file, paste a YouTube, Twitch or Kick replay, or follow a creator to record their next stream.\n\nUse the transcript and your AI model to find highlights, or let Rushmark pick out loud moments with speech. Trim the clip, edit its hook and captions, then download it in 9:16 or publish it to a connected account."
-    },
-    {
       "id": "bellwize",
       "title": "BellWize",
       "period": {
@@ -99,6 +71,24 @@
       ],
       "description": "BellWize is a live B2B SaaS I built and launched solo: DB schema, REST API, Google OAuth and magic-link auth, row-level security, and transactional email alerts via Resend.\n\nThe core is the Churn Shield engine, a 4-stage pipeline (ingestion, feature extraction, scoring, alerting) that turns 100+ client signals into health scores and early-warning alerts. Integrated Paddle for payments, configured custom-domain email (SPF, DKIM, DMARC) and deployed on Vercel. Owned product, GTM and outreach end to end.",
       "isExpanded": true
+    },
+    {
+      "id": "rushmark",
+      "title": "Rushmark",
+      "period": {
+        "start": "11.2026"
+      },
+      "link": "https://rushmark.0xpriyanshu.me/",
+      "image": "/projects/rushmark.png",
+      "liveUrl": "https://rushmark.0xpriyanshu.me/",
+      "summary": "Find highlights in long streams and cut them into captioned vertical clips.",
+      "status": "Live",
+      "skills": [
+        "Video processing",
+        "Transcription",
+        "Highlight detection"
+      ],
+      "description": "Rushmark runs on your own machine. Start with a video file, paste a YouTube, Twitch or Kick replay, or follow a creator to record their next stream.\n\nUse the transcript and your AI model to find highlights, or let Rushmark pick out loud moments with speech. Trim the clip, edit its hook and captions, then download it in 9:16 or publish it to a connected account."
     },
     {
       "id": "ayurchain",
@@ -131,7 +121,7 @@
       "image": "/projects/stability-os.png",
       "repository": "https://github.com/priyanshuthakare/System-OS",
       "summary": "Behavioral regulation Android app (live) with a custom 3D brain heatmap.",
-      "status": "Live",
+      "status": "Open Source",
       "skills": [
         "Capacitor",
         "Supabase",
@@ -542,7 +532,7 @@
     }
   ],
   "quote": {
-    "text": "The first principle is that you must not fool yourself — and you are the easiest person to fool",
+    "text": "The first principle is that you must not fool yourself, and you are the easiest person to fool",
     "author": "Richard Feynman",
     "visible": true
   },
