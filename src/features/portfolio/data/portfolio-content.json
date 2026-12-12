@@ -51,6 +51,24 @@
   },
   "projects": [
     {
+      "id": "aethel-harness",
+      "title": "Aethel-Harness",
+      "period": {
+        "start": "12.2026"
+      },
+      "link": "https://github.com/priyanshuthakare/aethel-harness",
+      "image": "/projects/aethel-harness-mxl0fze9.png",
+      "repository": "https://github.com/priyanshuthakare/aethel-harness",
+      "liveUrl": "https://aethelharness.0xpriyanshu.me/",
+      "summary": "Bring providers, project memory, and Smart Mode routing together in one terminal. Aethel gives agent work a bounded, inspectable foundation.",
+      "status": "Live",
+      "skills": [
+        "Next.js",
+        "Python"
+      ],
+      "description": "Aethel Harness is a local orchestration layer for working with AI agents in your terminal. It brings provider selection, project-scoped memory, skill routing, and bounded execution into one place, with portable handoffs that help carry context between sessions."
+    },
+    {
       "id": "bellwize",
       "title": "BellWize",
       "period": {
